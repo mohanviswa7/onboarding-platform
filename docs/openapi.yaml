@@ -1,0 +1,406 @@
+openapi: 3.0.3
+info:
+  title: Onboarding Platform API
+  version: 1.0.0
+  description: Backend APIs for job posting governance, student matching, and analytics.
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /postings:
+    get:
+      summary: List all postings
+      tags: [Postings]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [Recruiter, PlacementOfficer, Student]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Posting"
+    post:
+      summary: Create a new job posting
+      tags: [Postings]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePostingRequest"
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [Recruiter]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Created posting
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posting"
+  /postings/{id}/submit:
+    patch:
+      summary: Submit posting to placement officer
+      tags: [Postings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [Recruiter]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posting"
+  /postings/{id}/approve:
+    patch:
+      summary: Approve a submitted posting
+      tags: [Postings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posting"
+  /postings/{id}/reject:
+    patch:
+      summary: Reject a submitted posting
+      tags: [Postings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posting"
+  /postings/{id}/distribute:
+    patch:
+      summary: Distribute approved posting to eligible students
+      tags: [Postings]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting distributed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Posting"
+  /student/postings:
+    get:
+      summary: Retrieve distributed postings available to a student
+      tags: [Student]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [Student]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Student posting matches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentPostingMatch"
+  /analytics/posting-overview:
+    get:
+      summary: Get posting overview analytics
+      tags: [Analytics]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Posting overview metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostingOverview"
+  /analytics/skill-demand:
+    get:
+      summary: Get skill demand analytics
+      tags: [Analytics]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Skill demand analytics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SkillDemandAnalysis"
+  /analytics/match-insights:
+    get:
+      summary: Get matching insights
+      tags: [Analytics]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchingInsights"
+  /analytics/dashboard:
+    get:
+      summary: Placement officer dashboard
+      tags: [Analytics]
+      parameters:
+        - in: header
+          name: x-user-role
+          required: true
+          schema:
+            type: string
+            enum: [PlacementOfficer]
+        - in: header
+          name: x-user-id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlacementOfficerDashboard"
+components:
+  schemas:
+    CreatePostingRequest:
+      type: object
+      required: [title, description, requiredSkills, recruiterId]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        recruiterId:
+          type: string
+    Posting:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        recruiterId:
+          type: string
+        status:
+          type: string
+        eligibleStudentIds:
+          type: array
+          items:
+            type: string
+        distributedAt:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+    StudentPostingMatch:
+      type: object
+      properties:
+        posting:
+          $ref: "#/components/schemas/Posting"
+        match:
+          $ref: "#/components/schemas/MatchResult"
+    MatchResult:
+      type: object
+      properties:
+        studentId:
+          type: string
+        matchPercentage:
+          type: integer
+          format: int32
+        matchedSkills:
+          type: array
+          items:
+            type: string
+        missingSkills:
+          type: array
+          items:
+            type: string
+        recommendation:
+          type: string
+    PostingOverview:
+      type: object
+      properties:
+        totalPostings:
+          type: integer
+        postingsByStatus:
+          type: object
+          additionalProperties:
+            type: integer
+    SkillDemandAnalysis:
+      type: object
+      properties:
+        topDemandedSkills:
+          type: array
+          items:
+            type: object
+            properties:
+              skill:
+                type: string
+              count:
+                type: integer
+    MatchingInsights:
+      type: object
+      properties:
+        averageMatchPercentage:
+          type: integer
+        studentsAbove80Percent:
+          type: array
+          items:
+            type: object
+            properties:
+              studentId:
+                type: string
+              name:
+                type: string
+    PlacementOfficerDashboard:
+      type: object
+      properties:
+        distributedPostings:
+          type: integer
+        pendingReviews:
+          type: integer
+        readyForDistribution:
+          type: integer
+        totalStudents:
+          type: integer
+        recommendedActions:
+          type: string

@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Onboarding Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Posting",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-user-role", "value": "Recruiter" },
+          { "key": "x-user-id", "value": "recruiter-1" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/postings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "postings"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Frontend Engineer\",\n  \"description\": \"Build onboarding user flows\",\n  \"requiredSkills\": [\"React\", \"TypeScript\", \"PostgreSQL\"],\n  \"recruiterId\": \"recruiter-1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Submit Posting",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "x-user-role", "value": "Recruiter" },
+          { "key": "x-user-id", "value": "recruiter-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/postings/{{postingId}}/submit",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "postings", "{{postingId}}", "submit"]
+        }
+      }
+    },
+    {
+      "name": "Approve Posting",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/postings/{{postingId}}/approve",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "postings", "{{postingId}}", "approve"]
+        }
+      }
+    },
+    {
+      "name": "Reject Posting",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/postings/{{postingId}}/reject",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "postings", "{{postingId}}", "reject"]
+        }
+      }
+    },
+    {
+      "name": "Distribute Posting",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/postings/{{postingId}}/distribute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "postings", "{{postingId}}", "distribute"]
+        }
+      }
+    },
+    {
+      "name": "Get Student Postings",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-role", "value": "Student" },
+          { "key": "x-user-id", "value": "student-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/student/postings",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "student", "postings"]
+        }
+      }
+    },
+    {
+      "name": "Posting Overview",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/analytics/posting-overview",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "analytics", "posting-overview"]
+        }
+      }
+    },
+    {
+      "name": "Skill Demand Analysis",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/analytics/skill-demand",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "analytics", "skill-demand"]
+        }
+      }
+    },
+    {
+      "name": "Matching Insights",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/analytics/match-insights",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "analytics", "match-insights"]
+        }
+      }
+    },
+    {
+      "name": "Placement Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-role", "value": "PlacementOfficer" },
+          { "key": "x-user-id", "value": "po-1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/analytics/dashboard",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "analytics", "dashboard"]
+        }
+      }
+    }
+  ]
+}
