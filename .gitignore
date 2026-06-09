@@ -6,6 +6,7 @@
 # Build output
 /dist
 /.next
+/frontend/.next
 /backend/dist
 
 # Environment
